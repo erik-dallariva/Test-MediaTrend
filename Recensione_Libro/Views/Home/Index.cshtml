@@ -1,0 +1,92 @@
+﻿@{
+    ViewBag.Title = "Recensione";
+}
+
+<main>
+    <header class="head">
+        <h1><b>Libreria</b></h1>
+
+        <div class="selezioni">
+            | <button class="btn" onclick="ShowPage('pageHome')">Home</button>
+            | <button class="btn" onclick="ShowPage('pageLibro')">Inserisci Libro</button>
+            | <button class="btn" onclick="ShowPage('pageRecensione')">Inserisci Recensione</button>
+            | <button class="btn" onclick="ShowPage('pageElencoLibri')">Elenco Libri</button>
+            | <button class="btn" onclick="ShowPage('pageElencoAutori'); ElencoAutori('risultati4')">Elenco Autori</button>
+            | <button class="btn" onclick="ShowPage('pageElencoRecensioni')">Elenco recensioni</button> |
+        </div>
+    </header>
+
+    <div id="pageHome" class="page active-page">
+        <p class="text">Benvenuto nel sito, ora ti elencherò le operazioni che potrai eseguire:</p>
+
+        <div>
+            <p><b>Inserisci Libro</b></p>
+            <p>Questa selezione ti permetterà ad inserire un libro nel DB.</p>
+        </div>
+
+        <div>
+            <p><b>Inserisci Recensione</b></p>
+            <p>Questa selezione ti permetterà ad inserire una recensione nel DB di un libro a scelta.</p>
+        </div>
+
+
+        <div>
+            <p><b>Elenco Libri</b></p>
+            <p>Questa selezione ti permetterà visualizzare i libri e il relativo autore tramite la ricerca dell'anno di pubblicazione.</p>
+        </div>
+
+        <div>
+            <p><b>Elenco Autori</b></p>
+            <p>Questa selezione ti permetterà visualizzare tutti gli autori con i relativi libri.</p>
+        </div>
+
+        <div>
+            <p><b>Elenco recensioni</b></p>
+            <p>Questa selezione ti permetterà di visualizzare i libri la cui recensione è maggiore di quella inserita</p>
+        </div>
+    </div>
+
+    <div id="pageLibro" class="page">
+        Titolo: <input id="titolo1" class="input" type="text"> <br>
+
+        Anno pubblicazione: <input id="anno_pubblicazione1" class="input" type="date"><br>
+
+        Nome Autore: <input id="nome_autore" class="input" type="text"><br>
+
+        Cognome Autore: <input id="cognome_autore" class="input" type="text"><br>
+
+        <button class="btn_inserisci" onclick="InserisciLibro('titolo1','anno_pubblicazione1','nome_autore','cognome_autore','risultati1')">Inserisci</button>
+
+        <p id="risultati1">Risultati</p>
+    </div>
+
+    <div id="pageRecensione" class="page">
+        Titolo: <input id="titolo2" class="input" type="text"> <br>
+
+        Recensione: <input id="recensione2" class="input" type="number" min="0" max="10"><br>
+
+        <button class="btn_inserisci" onclick="InserisciRecensione('titolo2','recensione2','risultati2')">Inserisci</button>
+
+        <p id="risultati2">Risultati</p>
+    </div>
+
+    <div id="pageElencoLibri" class="page">
+        Anno pubblicazione: <input id="anno3" class="input" type="date"><br>
+
+        <button class="btn_inserisci" onclick="ElencoLibri('anno3','risultati3')">Ricerca</button>
+
+        <p id="risultati3">devo stampare i libri</p>
+    </div>
+
+    <div id="pageElencoAutori" class="page">
+        <p id="risultati4">visualizzare gli autori e i loro libri</p>
+    </div>
+
+    <div id="pageElencoRecensioni" class="page">
+        Recensione: <input id="recensione5" class="input" type="number" min="0" max="10"><br>
+
+        <button class="btn_inserisci" onclick="ElencoRecensioni('recensione5','risultati5')">Ricerca</button>
+
+        <p id="risultati5">devo visualizzare i libri con recensioni > a quella inserita</p>
+    </div>
+</main>

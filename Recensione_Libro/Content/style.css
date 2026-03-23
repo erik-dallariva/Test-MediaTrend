@@ -1,0 +1,46 @@
+﻿.head {
+    background-color: lightgray;
+    text-align: center;
+    padding-top: 5px;
+}
+
+.selezioni {
+    background-color: gray;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.btn {
+    background-color: transparent;
+    cursor: pointer;
+    border: none;
+}
+
+.page {
+    display: none;
+    position: relative;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.active-page {
+    display: block;
+}
+
+.text {
+    margin-bottom: 70px;
+}
+
+.wrapper {
+}
+
+.input {
+    margin-top: 20px;
+}
+
+.btn_inserisci {
+    margin-top: 20px;
+    border-radius: 5px;
+    background-color: aqua;
+    cursor: pointer;
+}
