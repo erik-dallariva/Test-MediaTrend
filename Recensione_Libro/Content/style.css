@@ -5,7 +5,7 @@
 }
 
 .selezioni {
-    background-color: gray;
+    background-color: aqua;
     padding-top: 10px;
     padding-bottom: 10px;
 }
@@ -38,9 +38,91 @@
     margin-top: 20px;
 }
 
+.input_anno {
+    margin-top: 20px;
+}
+
+.input_titolo {
+    margin-top: 20px;
+}
+
 .btn_inserisci {
     margin-top: 20px;
     border-radius: 5px;
     background-color: aqua;
     cursor: pointer;
+}
+
+.btn_info {
+    background-color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    width: 30px;
+    margin-left: 30px;
+    margin-top: 20px;
+}
+
+.info {
+    display: none;
+    position: relative;
+    text-align: center;
+}
+
+.display-info {
+    display: block;
+    color: green;
+}
+
+.testo{
+    color: black;
+    padding-top: 30px;
+    padding-right: 15px;
+}
+
+.testo-evidenziato{
+    color: red;
+}
+
+.block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result{
+    margin-top: 30px;
+    display: block;
+}
+
+.table {
+    width: 60%;
+    margin-left: auto;
+    margin-right: auto;
+    border: 2px solid black;
+}
+
+.table_elencolibri {
+    margin-top: 30px;
+    display: none;
+    width: 60%;
+    margin-left: auto;
+    margin-right: auto;
+    border: 2px solid black;
+}
+
+.table_elencolibri2 {
+    margin-top: 30px;
+    display: none;
+    width: 60%;
+    margin-left: auto;
+    margin-right: auto;
+    border: 2px solid black;
+}
+
+.table th, .table td,
+.table_elencolibri th, .table_elencolibri td,
+.table_elencolibri2 th, .table_elencolibri2  td{
+    border-bottom: 1px solid black;
+    padding: 12px 8px;
+    text-align: center;
 }

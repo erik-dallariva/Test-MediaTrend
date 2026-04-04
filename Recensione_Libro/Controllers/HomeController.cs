@@ -12,7 +12,23 @@ namespace Recensione_Libro.Controllers
         DBManager db = new DBManager();
 
         [HttpPost]
-        public JsonResult InserisciNuovoLibro(string titolo, DateTime anno, string nome, string cognome)
+        public JsonResult PopolaTitoli(string titolo)
+        {
+            try
+            {
+                Libro libro = new Libro(titolo);
+
+                //chiamo la funzione per interrogare il db
+                var listaTitoli = db.PopolaSelectTitoli(libro);
+
+                return Json(new { success = true, data = listaTitoli }); //ritorno allo script una lista con i valori ottenuti dal db
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
+        public JsonResult InserisciNuovoLibro(string titolo, int anno, string nome, string cognome)
         {
             try
             {
@@ -48,8 +64,6 @@ namespace Recensione_Libro.Controllers
                     listaAutori.Add(new Autore(nomi[i], cognomi[i]));
                 }
 
-                Autore autore = new Autore(nome, cognome);
-
                 //chiamo la funzione per interrogare il db
                 db.InserisciLibro(libro, listaAutori);
 
@@ -79,7 +93,7 @@ namespace Recensione_Libro.Controllers
             }
         }
 
-        public JsonResult VisualizzaAutoriDaAnno(DateTime anno)
+        public JsonResult VisualizzaAutoriDaAnno(int anno)
         {
             try
             {

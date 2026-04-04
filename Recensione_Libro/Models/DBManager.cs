@@ -14,6 +14,25 @@ namespace Recensione_Libro.Models
     {
         private string str_conn = ConfigurationManager.ConnectionStrings["Recensione"].ConnectionString;
 
+        public List<string> PopolaSelectTitoli(Libro libro)
+        {
+            List<string> listaTitoli = new List<string>();
+            using (SqlConnection conn = new SqlConnection(str_conn)) {
+                string query = "SELECT DISTINCT Titolo FROM Libro ORDER BY Titolo ASC";
+                SqlCommand cmd1 = new SqlCommand(query, conn);
+                conn.Open();
+                SqlDataReader reader = cmd1.ExecuteReader();
+
+                //creo una stringa con i risultati ottenuti
+                while (reader.Read())
+                {
+                    string info = $"{reader["Titolo"]}";
+                    listaTitoli.Add(info);
+                }
+                conn.Close();
+            }
+            return listaTitoli;
+        }
         public void InserisciLibro(Libro libro, List<Autore> autori)
         {
             using (SqlConnection conn = new SqlConnection(str_conn))
@@ -94,7 +113,7 @@ namespace Recensione_Libro.Models
                 string query1 = "SELECT L.Titolo, A.Nome, A.Cognome " +
                                 "FROM Libro L INNER JOIN AutoreLibro AL ON L.IDLibro = AL.IDLibro " +
                                 "INNER JOIN Autore A ON AL.IDAutore = A.IDAutore " +
-                                "WHERE YEAR(L.Anno_Pubblicazione) = YEAR(@anno) ";
+                                "WHERE L.Anno_Pubblicazione = @anno ";
                 SqlCommand cmd1 = new SqlCommand(query1, conn);
                 cmd1.Parameters.AddWithValue("@anno", libro.Anno_Pubblicazione);
                 conn.Open();
@@ -103,7 +122,7 @@ namespace Recensione_Libro.Models
                 //creo una stringa con i risultati ottenuti
                 while (reader.Read())
                 {
-                    string info = $"Nome: {reader["Nome"]} | Cognome: {reader["Cognome"]} | Titolo: {reader["Titolo"]}";
+                    string info = $"{reader["Nome"]}|{reader["Cognome"]}|{reader["Titolo"]}";
                     risultati.Add(info);
                 }
                 conn.Close();
@@ -130,7 +149,7 @@ namespace Recensione_Libro.Models
                 //creo una stringa con i risultati ottenuti
                 while (reader.Read())
                 {
-                    string info = $"Nome: {reader["Nome"]} | Cognome: {reader["Cognome"]} | Titolo: {reader["Titolo"]}";
+                    string info = $"{reader["Nome"]}|{reader["Cognome"]}|{reader["Titolo"]}";
                     risultati.Add(info);
                 }
                 conn.Close();
@@ -158,7 +177,7 @@ namespace Recensione_Libro.Models
                 //creo una stringa con i risultati ottenuti
                 while (reader.Read())
                 {
-                    string info = $"Titolo: {reader["Titolo"]} | Recensioni: {reader["NumeroRecensioni"]} | Media: {Convert.ToDouble(reader["Media"]):0.00}";
+                    string info = $"{reader["Titolo"]}|{reader["NumeroRecensioni"]}|{Convert.ToDouble(reader["Media"]):0.00}";
                     risultati.Add(info);
                 }
                 conn.Close();

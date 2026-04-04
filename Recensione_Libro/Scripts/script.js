@@ -7,9 +7,117 @@
         activePage.classList.add('active-page');  //gli attribuisco la classe 'active-page' alla pagina selezionata
     }
 }
+
+function ShowInfo(info, input, titolo) {
+    var testo = document.querySelectorAll('.testo');
+    testo.forEach(testo => testo.classList.remove('testo-evidenziato'));
+    var title = document.getElementById(titolo);
+    title.classList.add('testo-evidenziato');
+
+    const msg = document.getElementById(info);
+    msg.classList.remove('info');
+    msg.classList.add('display-info');
+
+    switch (input) {
+        case 1: msg.innerHTML = "Si prega di selezionare uno dei titoli predefiniti";
+            break;
+        case 2: msg.innerHTML = "Si prega di selezionare una delle date predefinite";
+            break;
+        case 3: msg.innerHTML = "Si prega di inserire il nome autore evitando di mettere numeri e caratteri speciali. Nel caso di inserimento di più nomi vanno separati da una virgola. Si invita particolare attenzione che il numero dei nomi inseriti corrispondano al numero di cognomi inseriti";
+            break;
+        case 4: msg.innerHTML = "Si prega di inserire il cognome autore evitando di mettere numeri e caratteri speciali. Nel caso di inserimento di più cognomi vanno separati da una virgola. Si invita particolare attenzione che il numero dei nomi inseriti corrispondano al numero di cognomi inseriti";
+            break;
+        case 5: msg.innerHTML = "Si prega di inserire una recensione compresa tra 0 (minimo) e 10 (massimo). Sono accettati solo valori interi";
+            break;
+        case 6: msg.innerHTML = "Si prega di inserire il titolo del libro evitando caratteri speciali e numeri"
+            break;
+        default: msg.innerHTML = "Errore";
+    }
+}
+
+function PopolaSelectAnno(menu_tendina) {
+    const select = document.getElementById(menu_tendina);
+    const inizio = 2026;
+    const fine = 1000;
+
+    select.options.length = 1;
+    for (var i = inizio; i >= fine; i--) {
+        var selezione = document.createElement('option');
+        selezione.value = i;
+        selezione.innerHTML = i;
+        select.appendChild(selezione);
+    }
+}
+
+function Reset() {
+    const input = document.querySelectorAll('.input');
+    input.forEach(input => input.value = '');
+
+    const input_anno = document.querySelectorAll('.input_anno');
+    input_anno.forEach(input_anno => {
+        input_anno.selectedIndex = 0;
+        input_anno.value = '';
+    });
+
+    const input_titolo = document.querySelectorAll('.input_titolo');
+    input_titolo.forEach(input_titolo => {
+        input_titolo.selectedIndex = 0;
+        input_titolo.value = '';
+    });
+
+    const info = document.querySelectorAll('.display-info');
+    info.forEach(info => info.classList.remove('display-info'));
+    info.forEach(info => info.classList.add('info'));
+
+    const result = document.querySelectorAll('.result');
+    result.forEach(result => result.innerHTML = "Attesa inserimento dei dati");
+
+    const text = document.querySelectorAll('.testo-evidenziato');
+    text.forEach(text => text.classList.remove('testo-evidenziato'));
+    text.forEach(text => text.classList.add('testo'));
+
+    const tabella1 = document.querySelectorAll('.table_elencolibri');
+    tabella1.forEach(tabella1 => tabella1.style.display = "none")
+
+    const tabella2 = document.querySelectorAll('.table_elencolibri2')
+    tabella2.forEach(tabella2 => tabella2.style.display = "none")
+}
+
+function PopolaSelectTitolo(titolo) {
+    var select = document.getElementById(titolo);
+
+    fetch('/Home/PopolaTitoli', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        //invio il valore che mi interessa
+        body: "titolo=" + encodeURIComponent(select.value)
+    })
+        .then(response => response.json()) //gestisco la risposta del server
+        .then(data => {
+            //stampo un messagio per informare l'utente dell'esito
+            if (data.success) {
+                select.options.length = 1;
+                for (var i = 0; i < data.data.length; i++) {
+                    var infoStringa = data.data[i]; // Estrae il titolo (stringa)
+                    var selezione = document.createElement('option');
+                    selezione.value = infoStringa;
+                    selezione.innerHTML = infoStringa;
+                    select.appendChild(selezione);
+                }
+            } else {
+                alert("Errore: " + data.message);
+            }
+        })
+        .catch(error => { //"catturo" un eventuale errore e lo stampo a video
+            console.error('Errore:', error);
+            alert("Errore critico di connessione al server");
+        });
+}
+
 //funzione per l'inserimento di un libro
 function InserisciLibro(titolo, anno_pub, nautore, cnautore, risultati) {
     //stampo i valori contenuti negli input in console
+    console.log("bottone cliccato, sono su InserisciLibro");
     console.log(titolo);
     console.log(anno_pub);
     console.log(nautore);
@@ -29,7 +137,7 @@ function InserisciLibro(titolo, anno_pub, nautore, cnautore, risultati) {
         alert("Errore nell'inserimento del titolo");
         is_errore = true;
     }
-    if (anno.value === "") {
+    if (anno.value === "" || anno.value === "Seleziona...") {
         alert("Errore nell'inserimento dell'anno di pubblicazione");
         is_errore = true;
     }
@@ -90,6 +198,11 @@ function InserisciLibro(titolo, anno_pub, nautore, cnautore, risultati) {
         .then(data => {
             //stampo un messagio per informare l'utente dell'esito
             if (data.success) {
+                title.innerHTML = "";
+                nameauthor.innerHTML = "";
+                surnameauthor.innerHTML = "";
+                anno.selectedIndex = 0;
+                
                 alert("Ottimo " + data.message);
             } else {
                 alert("Errore: " + data.message);
@@ -106,20 +219,21 @@ function InserisciRecensione(titolo, recensione, risultati) {
     console.log("bottone cliccato, sono su InserisciRecensione");
     console.log(titolo);
     console.log(recensione);
+    console.log(risultati);
 
     //dichiaro e inizializzo le variabili con i relativi valori
     var title = document.getElementById(titolo);
     var review = document.getElementById(recensione);
     var result = document.getElementById(risultati);
     var is_errore = false;
-    var valoreNumerico = parseInt(review.value);
+    var valoreNumerico = Number(review.value);
 
     //serie di controlli per verificare se i dati sono idonei
-    if (!isNaN(title.value) || title.value === "") {
+    if (!isNaN(title.value) || title.value === "Seleziona...") {
         alert("Errore nell'inserimento del titolo");
         is_errore = true;
     }
-    if (valoreNumerico < 0 || valoreNumerico > 10 || review.value === "") {
+    if (valoreNumerico < 0 || valoreNumerico > 10 || review.value === "" || valoreNumerico % 1 !== 0) {
         alert("Errore nell'inserimento della recensione");
         is_errore = true;
     }
@@ -141,12 +255,14 @@ function InserisciRecensione(titolo, recensione, risultati) {
             "&punteggio=" + encodeURIComponent(review.value)
     })
         .then(response => response.json())  //gestisco la risposta del server
-        .then(data => {
-            if (data.success) {
+        .then(res => {
+            if (res.success) {
+                title.selectedIndex = 0;
+                review.innerText = "";
                 //stampo un messagio per informare l'utente dell'esito
-                alert("Ottimo " + data.message);
+                alert("Ottimo " + res.message);
             } else {
-                alert("Errore: " + data.message);
+                alert("Errore: " + res.message);
             }
         })
         .catch(error => { //"catturo" un eventuale errore e lo stampo a video
@@ -155,18 +271,21 @@ function InserisciRecensione(titolo, recensione, risultati) {
         });
 }
 //funzione di ricerca dei libri in un determinato anno
-function ElencoLibri(anno_pub, risultati) {
+function ElencoLibri(anno_pub, risultati, tabella_body, tabella) {
     //stampo i valori contenuti negli input in console
     console.log("bottone cliccato, sono su ElencoLibri");
     console.log(anno_pub);
 
     //dichiaro e inizializzo le variabili con i relativi valori
-    var anno = document.getElementById(anno_pub);
+    var year = document.getElementById(anno_pub);
+    var anno = year.value;
     var result = document.getElementById(risultati);
+    var table_body = document.getElementById(tabella_body);
+    var table = document.getElementById(tabella);
     var is_errore = false;
 
     //serie di controlli per verificare se i dati sono idonei
-    if (anno.value === "") {
+    if (anno === "" || anno === "Seleziona...") {
         alert("Errore nell'inserimento dell'anno di pubblicazione");
         is_errore = true;
     }
@@ -181,15 +300,34 @@ function ElencoLibri(anno_pub, risultati) {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         //invio il valore che mi interessa
-        body: "anno=" + encodeURIComponent(anno.value)
+        body: "anno=" + encodeURIComponent(anno)
     })
         .then(response => response.json())  //gestisco la risposta del server
         .then(res => {
             if (res.success) {
-                result.innerHTML = "";  //ripulisco l'ultima ricerca fatta
-                res.data.forEach(infoStringa => {
-                    result.innerHTML += infoStringa + "<br>"; //inserisco i dati e vado a capo
-                });
+                year.selectedIndex = 0;
+
+                if (res.data.length === 0) {
+                    result.style.display = "block";
+                    result.innerHTML = "Nessun dato trovato per l'anno selezionato.";
+                    return;
+                }
+
+                result.style.display = "none";
+                table.style.display = "table";
+                table_body.innerHTML = "";
+
+                for (var i = 0; i < res.data.length; i++) {
+                    var rigaTesto = res.data[i];
+                    var colonne = rigaTesto.split('|');
+                    var row = table_body.insertRow();
+
+                    for (var j = 0; j < colonne.length; j++) {
+                        var cell = row.insertCell();
+
+                        cell.innerHTML = colonne[j];
+                    }
+                }
             } else {
                 alert("Errore: " + res.message);
             }
@@ -200,23 +338,32 @@ function ElencoLibri(anno_pub, risultati) {
         });
 }
 //funzione che visualizza libro e autore
-function ElencoAutori(risultati) {
+function ElencoAutori(tabella) {
     //stampo i valori per capire se sono presenti errori
     console.log("bottone cliccato, sono su ElencoAutori");
-    console.log(risultati);
+    console.log(tabella);
 
     //dichiaro e inizializzo le variabili con i relativi valori
-    var result = document.getElementById(risultati);
+    var table = document.getElementById(tabella);
 
     //chiamata GET al server e gli specifico la funzione da eseguire
     fetch('/Home/VisualizzaTuttiAutori')
         .then(response => response.json())  //gestisco la risposta del server
         .then(res => {
             if (res.success) {
-                result.innerHTML = "";  //ripulisco l'ultima ricerca fatta
-                res.data.forEach(infoStringa => {
-                    result.innerHTML += infoStringa + "<br>"; //inserisco i dati e vado a capo
-                });
+                table.innerHTML = "";
+
+                for (var i = 0; i < res.data.length; i++) {
+                    var rigaTesto = res.data[i];
+                    var colonne = rigaTesto.split('|');
+                    var row = table.insertRow();
+
+                    for (var j = 0; j < colonne.length; j++) {
+                        var cell = row.insertCell();
+
+                        cell.innerHTML = colonne[j];
+                    }
+                }
             } else {
                 alert("Errore: " + res.message);
             }
@@ -224,20 +371,22 @@ function ElencoAutori(risultati) {
         .catch(err => console.error("Errore fetch:", err)); //"catturo" un eventuale errore e lo stampo a video
 }
 //funzione che stampa le recensioni che sono > rispetto all'input
-function ElencoRecensioni(recensione, risultati) {
+function ElencoRecensioni(recensione, risultati, tabella_body, tabella) {
     //stampo i valori contenuti negli input in console
     console.log("bottone cliccato, sono su ElencoRecensioni");
     console.log(recensione);
     console.log(risultati);
 
     //dichiaro e inizializzo le variabili con i relativi valori
+    var table_body = document.getElementById(tabella_body);
+    var table = document.getElementById(tabella);
     var review = document.getElementById(recensione);
     var result = document.getElementById(risultati);
-    var valoreNumerico = parseInt(review.value);
+    var valoreNumerico = Number(review.value);
     var is_errore = false;
 
     //serie di controlli per verificare se i dati sono idonei
-    if (valoreNumerico < 0 || valoreNumerico > 10 || review.value === "") {
+    if (valoreNumerico < 0 || valoreNumerico > 10 || review.value === "" || valoreNumerico % 1 !== 0) {
         alert("Errore nell'inserimento della recensione");
         is_errore = true;
     }
@@ -256,11 +405,30 @@ function ElencoRecensioni(recensione, risultati) {
     })
         .then(response => response.json())  //gestisco la risposta del server
         .then(res => {
+            review.innerHTML = "";
+
             if (res.success) {
-                result.innerHTML = "";  //ripulisco l'ultima ricerca fatta
-                res.data.forEach(infoStringa => {
-                    result.innerHTML += infoStringa + "<br>"; //inserisco i dati e vado a capo
-                });
+                if (res.data.length === 0) {
+                    result.style.display = "block";
+                    result.innerHTML = "Nessun dato trovato per l'anno selezionato.";
+                    return;
+                }
+
+                result.style.display = "none";
+                table.style.display = "table";
+                table_body.innerHTML = "";
+
+                for (var i = 0; i < res.data.length; i++) {
+                    var rigaTesto = res.data[i];
+                    var colonne = rigaTesto.split('|');
+                    var row = table_body.insertRow();
+
+                    for (var j = 0; j < colonne.length; j++) {
+                        var cell = row.insertCell();
+
+                        cell.innerHTML = colonne[j];
+                    }
+                }
             } else {
                 alert("Errore: " + res.message);
             }

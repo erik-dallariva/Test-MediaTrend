@@ -7,12 +7,12 @@
         <h1><b>Libreria</b></h1>
 
         <div class="selezioni">
-            | <button class="btn" onclick="ShowPage('pageHome')">Home</button>
-            | <button class="btn" onclick="ShowPage('pageLibro')">Inserisci Libro</button>
-            | <button class="btn" onclick="ShowPage('pageRecensione')">Inserisci Recensione</button>
-            | <button class="btn" onclick="ShowPage('pageElencoLibri')">Elenco Libri</button>
-            | <button class="btn" onclick="ShowPage('pageElencoAutori'); ElencoAutori('risultati4')">Elenco Autori</button>
-            | <button class="btn" onclick="ShowPage('pageElencoRecensioni')">Elenco recensioni</button> |
+            | <button class="btn" onclick="Reset();  ShowPage('pageHome')">Home</button>
+            | <button class="btn" onclick="Reset();  ShowPage('pageLibro'); PopolaSelectAnno('anno_pubblicazione1')">Inserisci Libro</button>
+            | <button class="btn" onclick="Reset();  ShowPage('pageRecensione'); PopolaSelectTitolo('titolo2')">Inserisci Recensione</button>
+            | <button class="btn" onclick="Reset();  ShowPage('pageElencoLibri');  PopolaSelectAnno('anno_pubblicazione3')">Elenco Libri</button>
+            | <button class="btn" onclick="Reset();  ShowPage('pageElencoAutori'); ElencoAutori('table-body')">Elenco Autori</button>
+            | <button class="btn" onclick="Reset();  ShowPage('pageElencoRecensioni')">Elenco recensioni</button> |
         </div>
     </header>
 
@@ -32,61 +32,147 @@
 
         <div>
             <p><b>Elenco Libri</b></p>
-            <p>Questa selezione ti permetterà visualizzare i libri e il relativo autore tramite la ricerca dell'anno di pubblicazione.</p>
+            <p>Questa selezione ti permetterà visualizzare i libri e il relativo autore presenti nel DB tramite la ricerca dell'anno di pubblicazione.</p>
         </div>
 
         <div>
             <p><b>Elenco Autori</b></p>
-            <p>Questa selezione ti permetterà visualizzare tutti gli autori con i relativi libri.</p>
+            <p>Questa selezione ti permetterà visualizzare tutti gli autori con i relativi libri presenti nel DB.</p>
         </div>
 
         <div>
             <p><b>Elenco recensioni</b></p>
-            <p>Questa selezione ti permetterà di visualizzare i libri la cui recensione è maggiore di quella inserita</p>
+            <p>Questa selezione ti permetterà di visualizzare i libri presenti nel DB la cui recensione è maggiore di quella scelta</p>
         </div>
     </div>
 
     <div id="pageLibro" class="page">
-        Titolo: <input id="titolo1" class="input" type="text"> <br>
+        <p>Benvenuto nel form di inserimento di un libro. Per inserire i dati in maniera corretta premere il pulsante "?"</p>
+        <p id="info1" class="info">Info</p>
+        
+        <div class="block">
+            <p id="info_titolo1" class="testo">Titolo: </p>
+            <input id="titolo1" class="input" type="text">
+            <button class="btn_info" onclick="ShowInfo('info1',6,'info_titolo1')">?</button><br>
+        </div>
 
-        Anno pubblicazione: <input id="anno_pubblicazione1" class="input" type="date"><br>
+        <div class="block">
+            <p id="info_anno1" class="testo">Anno pubblicazione: </p>
+            <select id="anno_pubblicazione1" class="input_anno">
+                <option>Seleziona...</option>
+            </select>
+            <button class="btn_info" onclick="ShowInfo('info1',2,'info_anno1')">?</button><br>
+        </div>
 
-        Nome Autore: <input id="nome_autore" class="input" type="text"><br>
+        <div class="block">
+            <p id="info_nome1" class="testo">Nome Autore: </p>
+            <input id="nome_autore" class="input" type="text">
+            <button class="btn_info" onclick="ShowInfo('info1',3,'info_nome1')">?</button><br>
+        </div>
 
-        Cognome Autore: <input id="cognome_autore" class="input" type="text"><br>
+        <div class="block">
+            <p id="info_cognome1" class="testo">Cognome Autore: </p>
+            <input id="cognome_autore" class="input" type="text">
+            <button class="btn_info" onclick="ShowInfo('info1',4,'info_cognome1')">?</button><br>
+        </div>
 
         <button class="btn_inserisci" onclick="InserisciLibro('titolo1','anno_pubblicazione1','nome_autore','cognome_autore','risultati1')">Inserisci</button>
 
-        <p id="risultati1">Risultati</p>
+        <p id="risultati1" class="result">Attesa inserimento dei dati</p>
     </div>
 
     <div id="pageRecensione" class="page">
-        Titolo: <input id="titolo2" class="input" type="text"> <br>
+        <p>Benvenuto nel form di inserimento di una recensione. Per inserire i dati in maniera corretta premere il pulsante "?"</p>
+        <p id="info2" class="info">Info</p>
 
-        Recensione: <input id="recensione2" class="input" type="number" min="0" max="10"><br>
+        <div class="block">
+            <p id="info_titolo2" class="testo">Titolo: </p>
+            <select id="titolo2" class="input_titolo">
+                <option>Seleziona...</option>
+            </select>
+            <button class="btn_info" onclick="ShowInfo('info2',1,'info_titolo2')">?</button><br>
+        </div>
+
+        <div class="block">
+            <p id="info_recensione1" class="testo">Recensione: </p>
+            <input id="recensione2" class="input" type="number" min="0" max="10">
+            <button class="btn_info" onclick="ShowInfo('info2',5,'info_recensione1')">?</button><br>
+        </div>
 
         <button class="btn_inserisci" onclick="InserisciRecensione('titolo2','recensione2','risultati2')">Inserisci</button>
 
-        <p id="risultati2">Risultati</p>
+        <p id="risultati2" class="result">Attesa inserimento dei dati</p>
     </div>
 
     <div id="pageElencoLibri" class="page">
-        Anno pubblicazione: <input id="anno3" class="input" type="date"><br>
+        <p>Benvenuto nel form di visualizzazione di un libro e relativo autore con ricerca sull'anno di pubblicazione. Per inserire i dati in maniera corretta premere il pulsante "?"</p>
+        <p id="info3" class="info">Info</p>
 
-        <button class="btn_inserisci" onclick="ElencoLibri('anno3','risultati3')">Ricerca</button>
+        <div class="block">
+            <p id="info_anno3" class="testo">Anno pubblicazione: </p>
+            <select id="anno_pubblicazione3" class="input_anno">
+                <option>Seleziona...</option>
+            </select>
+            <button class="btn_info" onclick="ShowInfo('info3',2,'info_anno3')">?</button><br>
+        </div>
 
-        <p id="risultati3">devo stampare i libri</p>
+        <button class="btn_inserisci" onclick="ElencoLibri('anno_pubblicazione3','risultati3', 'table-body-elencolibri', 'table_elencolibri')">Ricerca</button>
+
+        <p id="risultati3" class="result">Attesa inserimento dei dati</p>
+
+        <table id="table_elencolibri" class="table_elencolibri">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Cognome</th>
+                    <th>Titolo Libro</th>
+                </tr>
+            </thead>
+            <tbody id="table-body-elencolibri">
+            </tbody>
+        </table>
     </div>
 
     <div id="pageElencoAutori" class="page">
-        <p id="risultati4">visualizzare gli autori e i loro libri</p>
+        <p>Benvenuto nel form di visualizzazione degli autori e dei loro libri.</p>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Cognome</th>
+                    <th>Titolo Libro</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+            </tbody>
+        </table>
     </div>
 
     <div id="pageElencoRecensioni" class="page">
-        Recensione: <input id="recensione5" class="input" type="number" min="0" max="10"><br>
+        <p>Benvenuto nel form di visualizzazione di un libro con relativa recensione con ricerca sulla recensione. Per inserire i dati in maniera corretta premere il pulsante "?"</p>
+        <p id="info5" class="info">Info</p>
 
-        <button class="btn_inserisci" onclick="ElencoRecensioni('recensione5','risultati5')">Ricerca</button>
+        <div class="block">
+            <p id="info_recensione5" class="testo">Recensione: </p>
+            <input id="recensione5" class="input" type="number" min="0" max="10">
+            <button class="btn_info" onclick="ShowInfo('info5',5,'info_recensione5')">?</button><br>
+        </div>
 
-        <p id="risultati5">devo visualizzare i libri con recensioni > a quella inserita</p>
+        <button class="btn_inserisci" onclick="ElencoRecensioni('recensione5','risultati5','table-body-elencolibri2','table_elencolibri2')">Ricerca</button>
+
+        <p id="risultati5" class="result">Attesa inserimento dei dati</p>
+
+        <table id="table_elencolibri2" class="table_elencolibri2">
+            <thead>
+                <tr>
+                    <th>Titolo</th>
+                    <th>N° Recensioni</th>
+                    <th>Media</th>
+                </tr>
+            </thead>
+            <tbody id="table-body-elencolibri2">
+            </tbody>
+        </table>
     </div>
 </main>

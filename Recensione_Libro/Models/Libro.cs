@@ -9,15 +9,15 @@ namespace Recensione_Libro.Models
     {
         public int IDLibro { get; set; }
         public string Titolo { get; set; }
-        public DateTime Anno_Pubblicazione { get; set; }
+        public int Anno_Pubblicazione { get; set; }
 
-        public Libro(string titolo, DateTime anno)
+        public Libro(string titolo, int anno)
         {
             this.Titolo = titolo;
             this.Anno_Pubblicazione = anno;
         }
 
-        public Libro(DateTime anno) { 
+        public Libro(int anno) { 
             this.Anno_Pubblicazione = anno;
         }
 
